@@ -1,45 +1,47 @@
 # AK Market Programı
 
-Windows bilgisayarlarda yerel olarak çalışan, market satış ve ürün takibi için hazırlanmış masaüstü kasa uygulaması. Uygulama kendi penceresinde açılır; satış ve ürün verileri bilgisayardaki SQLite veritabanında saklanır.
+Marketinizde ürün ve satış takibi için hazırlanan Windows masaüstü kasa programı.
 
-## Özellikler
+## Başlangıç
 
-- Hızlı satış ekranı; kategori ve ürün kartları, metin veya barkodla arama
-- Sepet yönetimi, miktar düzenleme ve yüzde indirim
-- Nakit veya kart ödeme seçimi; nakit tahsilatında paraüstü hesabı
-- Ürün ekleme, güncelleme, stok takibi ve ürün pasifleştirme
-- Satış geçmişi, fiş tekrar yazdırma ve stokları geri yükleyen satış iptali
-- Ara rapor ve satış gününü kapatan dahili Z raporu
-- İşletme bilgileri, para birimi, fiş alt mesajı ve mağaza logosu ayarları
-- Fiş ve barkod yazıcısı seçimi; Code 128 ürün etiketi basımı
-- Yerel SQLite veri saklama ve makine koduna bağlı lisans etkinleştirme
+1. Size verilen `AK Market.exe` dosyasını Windows bilgisayarınıza kaydedin.
+2. Dosyaya çift tıklayarak programı açın. Ayrı bir kurulum yapmanız gerekmez.
+3. İlk açılışta örnek ürünler görüntülenir. Gerçek satışa başlamadan önce ürün adlarını, barkodları, fiyatları ve stok bilgilerini kendi işletmenize göre düzenleyin.
 
-## Kurulum ve başlatma
+## 14 günlük deneme ve lisans
 
-1. Windows bilgisayara Python 3.10 veya üzerini kurun.
-2. Proje klasöründeki `Kurulum.bat` dosyasını bir kez çalıştırın. Gerekli Python paketleri kurulur.
-3. `Baslat.bat` dosyasını çalıştırın. Uygulama masaüstü penceresinde açılır; Windows WebView2 gerekir.
-4. İlk açılışta örnek ürünler ve `data/marketkasa.sqlite3` veritabanı oluşturulur.
+Programı ilk açtığınız tarihten itibaren **14 gün boyunca deneme sürümü olarak kullanabilirsiniz**. Deneme süresi içinde programın satış özelliklerini deneyebilirsiniz.
 
-## Barkod ve yazıcılar
+Deneme süresi sona erdiğinde yeni satış işlemleri durur. Satışa devam edebilmek için lisans satın almanız ve lisans anahtarını etkinleştirmeniz gerekir. Kayıtlı ürün ve satış verileriniz lisans süresi dolduğunda silinmez.
 
-- USB veya Bluetooth barkod okuyucuyu klavye (HID) modunda kullanabilirsiniz. Barkodun sonunda Enter gönderen okuyucu ürünü okutunca sepete ekler.
-- Fiş ve etiket yazıcılarını Windows'a kurduktan sonra **Ayarlar > Yazdırma** bölümünden seçin.
-- Uygulama fişleri ESC/POS uyumlu seçili yazıcıya gönderebilir. Fiş genişliği 58/80 mm için ayarlanabilir.
-- Ürünler ekranından Code 128 barkodlu ve fiyat bilgili etiket basılabilir. Etiket ölçüsü ve yazıcı sürücüsü ayarları eşleşmelidir.
+### Lisans nasıl alınır ve etkinleştirilir?
 
-## Veriler ve lisans
+1. Programda **Ayarlar > Lisans** bölümünü açın.
+2. Ekranda görünen **Bilgisayar kodunu** lisans için programı size sağlayan satıcıya iletin.
+3. Bilgisayar kodunuza özel lisans anahtarını aldıktan sonra aynı ekrandaki alana girip **Lisansı etkinleştir** düğmesine basın.
 
-Uygulama verileri `data/marketkasa.sqlite3` dosyasında tutulur. Bu dosyanın düzenli yedeğini alın. İlk kurulum 14 günlük deneme süresi başlatır. Deneme sonrasında lisans etkinleştirilene kadar yeni satış işlemleri kısıtlanır; kayıtlı veriler korunur. Lisans, uygulamanın Ayarlar ekranında gösterilen bilgisayar koduna bağlıdır.
+Lisans anahtarı bilgisayar kodunuza bağlıdır. Başka bir bilgisayara geçmeniz durumunda yeni bilgisayar için lisans konusunda satıcıyla iletişime geçin.
 
-## Önemli kapsam notu
+## Programda neler var?
 
-Uygulamadaki satış özeti ve Z raporu dahili işletme raporlarıdır. Program mali cihaz, e-belge veya yasal mali Z raporu entegrasyonu sağlamaz. Mali belgeler için yetkili mali cihaz veya ilgili entegrasyon gerekir. Program ayrıca çevrimiçi lisans paneli, çoklu kasa eşitleme ve kullanıcı/rol yönetimi içermez.
+- Barkod okuyarak veya ürün aramasıyla hızlı satış ve sepet oluşturma
+- Ürün, fiyat ve stok bilgilerini düzenleme
+- Nakit ve kart ödeme seçimi; nakit ödemede paraüstü hesabı
+- Satış geçmişini görüntüleme, fişi tekrar yazdırma ve satış iptali
+- Ara satış raporu ve gün sonu işletme raporu
+- İşletme bilgilerini, para birimini ve fiş mesajını düzenleme
+- Fiş ve barkod etiketi yazıcılarını seçme
 
-## Teknolojiler
+## Ürün ve satış verileriniz
 
-Python, Flask, SQLite, PyWebView ve HTML/CSS/JavaScript.
+Ürünleriniz, ayarlarınız ve satış kayıtlarınız bu bilgisayarda saklanır. Uygulama veritabanı Windows kullanıcı hesabınızın yerel uygulama verileri klasöründedir: `%LOCALAPPDATA%\MarketKasa\data\marketkasa.sqlite3`.
 
-## Lisans
+Bilgisayarınızı değiştirmeden önce veritabanı dosyanızın yedeğini alın. Lisans anahtarı bilgisayara bağlı olduğu için veritabanı yedeğini taşımak tek başına yeni bilgisayarda lisansı etkinleştirmez.
 
-Depoda bulunan `LICENSE` dosyasına bakın.
+## Yazıcı ve barkod okuyucu
+
+Barkod okuyucunuz klavye (HID) modunda çalışıyorsa barkodu arama alanına okutabilirsiniz. Fiş veya etiket yazdırmak için yazıcıyı Windows'a kurduktan sonra programın **Ayarlar > Yazdırma** bölümünden seçin. Etiket yazıcısında, seçtiğiniz etiket ölçüsüne uygun kağıt tanımlı olmalıdır.
+
+## Bilgilendirme
+
+Programdaki satış özeti ve gün sonu raporu işletme içi takip içindir. Gün sonu raporu yasal mali Z raporu değildir; program mali cihaz veya e-belge entegrasyonu sağlamaz.
